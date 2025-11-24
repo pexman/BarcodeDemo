@@ -1,0 +1,91 @@
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>{{t:welcome_to}} {{site_name}}</h1>
+            <p class="hero-subtitle">{{t:hero_subtitle}}</p>
+            <div class="hero-buttons">
+                <a href="{{base_url}}/{{lang}}/products" class="btn btn-primary">{{t:browse_products}}</a>
+                <a href="{{base_url}}/{{lang}}/pages/about" class="btn btn-secondary">{{t:learn_more}}</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{{asset:images/hero.jpg}}" alt="{{t:hero_image_alt}}">
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">{{t:our_features}}</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="icon-multilingual"></i>
+                </div>
+                <h3>{{t:multilingual}}</h3>
+                <p>{{t:multilingual_desc}}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="icon-seo"></i>
+                </div>
+                <h3>{{t:seo_friendly}}</h3>
+                <p>{{t:seo_friendly_desc}}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="icon-modular"></i>
+                </div>
+                <h3>{{t:modular}}</h3>
+                <p>{{t:modular_desc}}</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="icon-secure"></i>
+                </div>
+                <h3>{{t:secure}}</h3>
+                <p>{{t:secure_desc}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="container">
+        <h2 class="section-title">{{t:featured_products}}</h2>
+        <div class="products-grid">
+            {{loop:products}}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{image}}" alt="{{name}}">
+                </div>
+                <div class="product-info">
+                    <h3>{{name}}</h3>
+                    <p class="product-price">{{price}}</p>
+                    <a href="{{url}}" class="btn btn-small">{{t:view_details}}</a>
+                </div>
+            </div>
+            {{endloop}}
+        </div>
+        <div class="text-center">
+            <a href="{{base_url}}/{{lang}}/products" class="btn btn-primary">{{t:view_all_products}}</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>{{t:ready_to_start}}</h2>
+            <p>{{t:cta_text}}</p>
+            <a href="{{base_url}}/{{lang}}/pages/contact" class="btn btn-white">{{t:contact_us}}</a>
+        </div>
+    </div>
+</section>

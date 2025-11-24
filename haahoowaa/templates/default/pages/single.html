@@ -1,0 +1,100 @@
+<!-- Breadcrumbs -->
+{{if:show_breadcrumbs}}
+<nav class="breadcrumbs" aria-label="breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="{{base_url}}/{{lang}}">{{t:home}}</a></li>
+            <li><a href="{{base_url}}/{{lang}}/pages">{{t:pages}}</a></li>
+            <li class="active">{{title}}</li>
+        </ol>
+    </div>
+</nav>
+{{endif}}
+
+<!-- Page Content -->
+<article class="page-content">
+    <div class="container">
+        <div class="page-wrapper">
+            <!-- Main Content -->
+            <div class="page-main">
+                <header class="page-header">
+                    <h1>{{title}}</h1>
+                    {{if:featured_image}}
+                    <div class="featured-image">
+                        <img src="{{featured_image}}" alt="{{title}}">
+                    </div>
+                    {{endif}}
+                    <div class="page-meta">
+                        <span class="date">{{created_at}}</span>
+                        {{if:author}}
+                        <span class="author">{{t:by}} {{author}}</span>
+                        {{endif}}
+                    </div>
+                </header>
+
+                <div class="page-body">
+                    {{content}}
+                </div>
+
+                {{if:tags}}
+                <footer class="page-footer">
+                    <div class="tags">
+                        <strong>{{t:tags}}:</strong>
+                        {{loop:tags}}
+                        <a href="{{url}}" class="tag">{{name}}</a>
+                        {{endloop}}
+                    </div>
+                </footer>
+                {{endif}}
+            </div>
+
+            <!-- Sidebar -->
+            {{if:show_sidebar}}
+            <aside class="page-sidebar">
+                <div class="sidebar-widget">
+                    <h3>{{t:recent_pages}}</h3>
+                    <ul class="recent-pages">
+                        {{loop:recent_pages}}
+                        <li><a href="{{url}}">{{title}}</a></li>
+                        {{endloop}}
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>{{t:categories}}</h3>
+                    <ul class="categories">
+                        {{loop:categories}}
+                        <li><a href="{{url}}">{{name}} ({{count}})</a></li>
+                        {{endloop}}
+                    </ul>
+                </div>
+            </aside>
+            {{endif}}
+        </div>
+    </div>
+</article>
+
+<!-- Related Pages -->
+{{if:related_pages}}
+<section class="related-pages">
+    <div class="container">
+        <h2 class="section-title">{{t:related_pages}}</h2>
+        <div class="pages-grid">
+            {{loop:related_pages}}
+            <div class="page-card">
+                {{if:image}}
+                <div class="page-image">
+                    <img src="{{image}}" alt="{{title}}">
+                </div>
+                {{endif}}
+                <div class="page-info">
+                    <h3>{{title}}</h3>
+                    <p>{{excerpt}}</p>
+                    <a href="{{url}}" class="btn btn-small">{{t:read_more}}</a>
+                </div>
+            </div>
+            {{endloop}}
+        </div>
+    </div>
+</section>
+{{endif}}

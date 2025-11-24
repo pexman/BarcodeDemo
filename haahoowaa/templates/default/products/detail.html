@@ -1,0 +1,258 @@
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs" aria-label="breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="{{base_url}}/{{lang}}">{{t:home}}</a></li>
+            <li><a href="{{base_url}}/{{lang}}/products">{{t:products}}</a></li>
+            {{if:category}}
+            <li><a href="{{category_url}}">{{category}}</a></li>
+            {{endif}}
+            <li class="active">{{name}}</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Product Detail -->
+<article class="product-detail">
+    <div class="container">
+        <div class="product-wrapper">
+            <!-- Product Gallery -->
+            <div class="product-gallery">
+                <div class="gallery-main">
+                    <img src="{{featured_image}}" alt="{{name}}" id="main-image">
+                    {{if:on_sale}}
+                    <span class="badge badge-sale">-{{discount}}%</span>
+                    {{endif}}
+                </div>
+                {{if:images}}
+                <div class="gallery-thumbnails">
+                    {{loop:images}}
+                    <div class="thumbnail">
+                        <img src="{{url}}" alt="{{name}} - {{index}}" data-main="{{url}}">
+                    </div>
+                    {{endloop}}
+                </div>
+                {{endif}}
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <header class="product-header">
+                    <h1>{{name}}</h1>
+                    {{if:rating}}
+                    <div class="product-rating">
+                        <div class="stars" data-rating="{{rating}}">
+                            ★★★★★
+                        </div>
+                        <span class="reviews-count">({{reviews_count}} {{t:reviews}})</span>
+                    </div>
+                    {{endif}}
+                </header>
+
+                <div class="product-price">
+                    {{if:old_price}}
+                    <span class="old-price">{{old_price}}</span>
+                    {{endif}}
+                    <span class="current-price">{{price}}</span>
+                    {{if:on_sale}}
+                    <span class="save-text">{{t:save}} {{discount}}%</span>
+                    {{endif}}
+                </div>
+
+                <div class="product-description">
+                    <p>{{short_description}}</p>
+                </div>
+
+                {{if:stock_status}}
+                <div class="product-stock {{stock_class}}">
+                    <i class="icon-check"></i>
+                    <span>{{stock_status}}</span>
+                </div>
+                {{endif}}
+
+                <!-- Product Actions -->
+                <div class="product-actions">
+                    <form action="{{base_url}}/{{lang}}/cart/add" method="POST" class="add-to-cart-form">
+                        <input type="hidden" name="product_id" value="{{id}}">
+
+                        {{if:has_variations}}
+                        <div class="product-variations">
+                            <label>{{t:select_variation}}</label>
+                            <select name="variation" required>
+                                {{loop:variations}}
+                                <option value="{{id}}">{{name}} - {{price}}</option>
+                                {{endloop}}
+                            </select>
+                        </div>
+                        {{endif}}
+
+                        <div class="quantity-selector">
+                            <label>{{t:quantity}}</label>
+                            <div class="quantity-input">
+                                <button type="button" class="qty-minus">-</button>
+                                <input type="number" name="quantity" value="1" min="1" max="{{max_quantity}}">
+                                <button type="button" class="qty-plus">+</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="icon-cart"></i>
+                            {{t:add_to_cart}}
+                        </button>
+
+                        <button type="button" class="btn btn-secondary btn-large wishlist-btn">
+                            <i class="icon-heart"></i>
+                            {{t:add_to_wishlist}}
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Product Meta -->
+                <div class="product-meta">
+                    {{if:sku}}
+                    <div class="meta-item">
+                        <strong>{{t:sku}}:</strong>
+                        <span>{{sku}}</span>
+                    </div>
+                    {{endif}}
+                    {{if:category}}
+                    <div class="meta-item">
+                        <strong>{{t:category}}:</strong>
+                        <a href="{{category_url}}">{{category}}</a>
+                    </div>
+                    {{endif}}
+                    {{if:tags}}
+                    <div class="meta-item">
+                        <strong>{{t:tags}}:</strong>
+                        {{loop:tags}}
+                        <a href="{{url}}" class="tag">{{name}}</a>
+                        {{endloop}}
+                    </div>
+                    {{endif}}
+                </div>
+
+                <!-- Share -->
+                <div class="product-share">
+                    <strong>{{t:share}}:</strong>
+                    <a href="#" class="share-btn" data-platform="facebook"><i class="icon-facebook"></i></a>
+                    <a href="#" class="share-btn" data-platform="twitter"><i class="icon-twitter"></i></a>
+                    <a href="#" class="share-btn" data-platform="pinterest"><i class="icon-pinterest"></i></a>
+                    <a href="#" class="share-btn" data-platform="whatsapp"><i class="icon-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <ul class="tabs-nav">
+                <li class="active"><a href="#description">{{t:description}}</a></li>
+                {{if:specifications}}
+                <li><a href="#specifications">{{t:specifications}}</a></li>
+                {{endif}}
+                {{if:reviews}}
+                <li><a href="#reviews">{{t:reviews}} ({{reviews_count}})</a></li>
+                {{endif}}
+            </ul>
+
+            <div class="tabs-content">
+                <!-- Description Tab -->
+                <div id="description" class="tab-pane active">
+                    {{description}}
+                </div>
+
+                <!-- Specifications Tab -->
+                {{if:specifications}}
+                <div id="specifications" class="tab-pane">
+                    <table class="specifications-table">
+                        {{loop:specifications}}
+                        <tr>
+                            <th>{{label}}</th>
+                            <td>{{value}}</td>
+                        </tr>
+                        {{endloop}}
+                    </table>
+                </div>
+                {{endif}}
+
+                <!-- Reviews Tab -->
+                {{if:reviews}}
+                <div id="reviews" class="tab-pane">
+                    <div class="reviews-list">
+                        {{loop:reviews}}
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>{{author}}</strong>
+                                    <span class="review-date">{{date}}</span>
+                                </div>
+                                <div class="review-rating" data-rating="{{rating}}">★★★★★</div>
+                            </div>
+                            <div class="review-content">
+                                <p>{{content}}</p>
+                            </div>
+                        </div>
+                        {{endloop}}
+                    </div>
+                </div>
+                {{endif}}
+            </div>
+        </div>
+    </div>
+</article>
+
+<!-- Related Products -->
+{{if:related_products}}
+<section class="related-products">
+    <div class="container">
+        <h2 class="section-title">{{t:related_products}}</h2>
+        <div class="products-grid">
+            {{loop:related_products}}
+            <div class="product-card">
+                <div class="product-image">
+                    <a href="{{url}}">
+                        <img src="{{image}}" alt="{{name}}">
+                    </a>
+                </div>
+                <div class="product-info">
+                    <h3><a href="{{url}}">{{name}}</a></h3>
+                    <div class="product-price">
+                        <span class="current-price">{{price}}</span>
+                    </div>
+                    <a href="{{url}}" class="btn btn-small">{{t:view_details}}</a>
+                </div>
+            </div>
+            {{endloop}}
+        </div>
+    </div>
+</section>
+{{endif}}
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{name}}",
+    "image": "{{featured_image}}",
+    "description": "{{short_description}}",
+    "sku": "{{sku}}",
+    "brand": {
+        "@type": "Brand",
+        "name": "{{brand}}"
+    },
+    "offers": {
+        "@type": "Offer",
+        "price": "{{price_numeric}}",
+        "priceCurrency": "{{currency}}",
+        "availability": "https://schema.org/{{availability}}",
+        "url": "{{current_url}}"
+    }
+    {{if:rating}}
+    ,"aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{rating}}",
+        "reviewCount": "{{reviews_count}}"
+    }
+    {{endif}}
+}
+</script>

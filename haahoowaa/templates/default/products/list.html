@@ -1,0 +1,120 @@
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs" aria-label="breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="{{base_url}}/{{lang}}">{{t:home}}</a></li>
+            <li class="active">{{t:products}}</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Products List -->
+<section class="products-list-section">
+    <div class="container">
+        <header class="list-header">
+            <h1>{{t:products}}</h1>
+            <div class="list-controls">
+                <div class="filter-controls">
+                    <select class="filter-sort">
+                        <option value="newest">{{t:newest_first}}</option>
+                        <option value="oldest">{{t:oldest_first}}</option>
+                        <option value="price_asc">{{t:price_low_high}}</option>
+                        <option value="price_desc">{{t:price_high_low}}</option>
+                        <option value="name">{{t:name_a_z}}</option>
+                    </select>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-grid active" aria-label="Grid view">
+                        <i class="icon-grid"></i>
+                    </button>
+                    <button class="view-list" aria-label="List view">
+                        <i class="icon-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="products-wrapper">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-group">
+                    <h3>{{t:categories}}</h3>
+                    <ul class="filter-list">
+                        {{loop:categories}}
+                        <li>
+                            <label>
+                                <input type="checkbox" name="category" value="{{id}}">
+                                <span>{{name}} ({{count}})</span>
+                            </label>
+                        </li>
+                        {{endloop}}
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h3>{{t:price_range}}</h3>
+                    <div class="price-range-slider">
+                        <input type="range" min="0" max="1000" value="0" id="price-min">
+                        <input type="range" min="0" max="1000" value="1000" id="price-max">
+                        <div class="price-values">
+                            <span id="price-min-value">$0</span> - <span id="price-max-value">$1000</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                {{loop:products}}
+                <article class="product-card">
+                    <div class="product-image">
+                        <a href="{{url}}">
+                            <img src="{{image}}" alt="{{name}}">
+                        </a>
+                        {{if:on_sale}}
+                        <span class="badge badge-sale">{{t:sale}}</span>
+                        {{endif}}
+                        {{if:is_new}}
+                        <span class="badge badge-new">{{t:new}}</span>
+                        {{endif}}
+                    </div>
+                    <div class="product-info">
+                        <h3><a href="{{url}}">{{name}}</a></h3>
+                        <p class="product-excerpt">{{excerpt}}</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                {{if:old_price}}
+                                <span class="old-price">{{old_price}}</span>
+                                {{endif}}
+                                <span class="current-price">{{price}}</span>
+                            </div>
+                            <a href="{{url}}" class="btn btn-small">{{t:view_details}}</a>
+                        </div>
+                    </div>
+                </article>
+                {{endloop}}
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        {{if:pagination}}
+        <nav class="pagination" aria-label="pagination">
+            <ul>
+                {{if:prev_page}}
+                <li><a href="{{prev_page_url}}">{{t:previous}}</a></li>
+                {{endif}}
+
+                {{loop:pages}}
+                <li class="{{active_class}}">
+                    <a href="{{url}}">{{number}}</a>
+                </li>
+                {{endloop}}
+
+                {{if:next_page}}
+                <li><a href="{{next_page_url}}">{{t:next}}</a></li>
+                {{endif}}
+            </ul>
+        </nav>
+        {{endif}}
+    </div>
+</section>

@@ -1,0 +1,55 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Footer Column 1 -->
+            <div class="footer-column">
+                <h3>{{t:about_us}}</h3>
+                <p>{{site_name}} - {{t:site_description}}</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="icon-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="icon-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="icon-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="icon-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Footer Column 2 -->
+            <div class="footer-column">
+                <h3>{{t:quick_links}}</h3>
+                <ul>
+                    <li><a href="{{base_url}}/{{lang}}/pages">{{t:home}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/products">{{t:products}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/shops">{{t:shops}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/about">{{t:about}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/contact">{{t:contact}}</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Column 3 -->
+            <div class="footer-column">
+                <h3>{{t:legal}}</h3>
+                <ul>
+                    <li><a href="{{base_url}}/{{lang}}/pages/privacy">{{t:privacy_policy}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/terms">{{t:terms_of_service}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/cookies">{{t:cookie_policy}}</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Column 4 -->
+            <div class="footer-column">
+                <h3>{{t:newsletter}}</h3>
+                <p>{{t:newsletter_text}}</p>
+                <form class="newsletter-form" action="{{base_url}}/{{lang}}/newsletter/subscribe" method="POST">
+                    <input type="email" name="email" placeholder="{{t:your_email}}" required>
+                    <button type="submit">{{t:subscribe}}</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; {{current_year}} {{site_name}}. {{t:all_rights_reserved}}</p>
+            <p>Powered by <strong>Haahoowaa CMS</strong></p>
+        </div>
+    </div>
+</footer>

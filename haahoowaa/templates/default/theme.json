@@ -1,0 +1,45 @@
+{
+    "name": "Default Theme",
+    "version": "1.0.0",
+    "author": "Haahoowaa Team",
+    "description": "Default professional theme for Haahoowaa CMS",
+    "screenshot": "screenshot.png",
+    "supports": {
+        "modules": ["pages", "products", "shops"],
+        "widgets": true,
+        "custom_css": true,
+        "rtl": true
+    },
+    "assets": {
+        "css": [
+            "css/style.css",
+            "css/responsive.css"
+        ],
+        "js": [
+            "js/main.js"
+        ]
+    },
+    "widget_areas": {
+        "sidebar": "Sidebar derecho",
+        "footer_1": "Footer columna 1",
+        "footer_2": "Footer columna 2",
+        "footer_3": "Footer columna 3"
+    },
+    "options": {
+        "primary_color": {
+            "type": "color",
+            "default": "#007bff",
+            "label": "Color primario"
+        },
+        "show_breadcrumbs": {
+            "type": "boolean",
+            "default": true,
+            "label": "Mostrar breadcrumbs"
+        },
+        "footer_text": {
+            "type": "text",
+            "default": "© 2025 Haahoowaa CMS. All rights reserved.",
+            "label": "Texto del footer"
+        }
+    }
+}

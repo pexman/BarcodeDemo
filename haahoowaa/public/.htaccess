@@ -1,0 +1,140 @@
+# ============================================================================
+# HAAHOOWAA CMS - Apache Configuration
+# ============================================================================
+# This file redirects all requests to index.php for clean URLs
+# Requires Apache mod_rewrite
+# ============================================================================
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # ========================================================================
+    # HTTPS Redirect (Optional - Uncomment to force HTTPS)
+    # ========================================================================
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # ========================================================================
+    # WWW Redirect (Optional - Uncomment to force www or non-www)
+    # ========================================================================
+    # Force www:
+    # RewriteCond %{HTTP_HOST} !^www\.
+    # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+
+    # Force non-www:
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+    # ========================================================================
+    # Remove Trailing Slash
+    # ========================================================================
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [R=301,L]
+
+    # ========================================================================
+    # Special Files (robots.txt, sitemap.xml)
+    # ========================================================================
+    # These are handled by the Router, not actual files
+    RewriteRule ^robots\.txt$ index.php?url=robots.txt [QSA,L]
+    RewriteRule ^sitemap\.xml$ index.php?url=sitemap.xml [QSA,L]
+
+    # ========================================================================
+    # Main Rewrite Rule
+    # ========================================================================
+    # Redirect all requests to index.php except:
+    # - Existing files
+    # - Existing directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# ============================================================================
+# Security Headers
+# ============================================================================
+
+# Prevent directory browsing
+Options -Indexes
+
+# Prevent access to sensitive files
+<FilesMatch "(^\.htaccess|^\.env|\.md$|\.json$|\.sql$)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# X-Frame-Options (Clickjacking protection)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ============================================================================
+# GZIP Compression
+# ============================================================================
+
+<IfModule mod_deflate.c>
+    # Compress HTML, CSS, JavaScript, Text, XML
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# ============================================================================
+# Cache Control
+# ============================================================================
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    # Fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+
+    # HTML
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ============================================================================
+# PHP Settings (if allowed)
+# ============================================================================
+
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+
+# ============================================================================
+# Error Pages (Optional)
+# ============================================================================
+
+# ErrorDocument 404 /index.php?url=error/404
+# ErrorDocument 403 /index.php?url=error/403
+# ErrorDocument 500 /index.php?url=error/500
+
+# ============================================================================
+# END
+# ============================================================================

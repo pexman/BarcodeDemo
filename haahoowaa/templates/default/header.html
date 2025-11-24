@@ -1,0 +1,53 @@
+<header class="site-header">
+    <div class="container">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="{{base_url}}/{{lang}}">
+                    <img src="{{asset:images/logo.png}}" alt="{{site_name}}">
+                    <span class="logo-text">{{site_name}}</span>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="main-navigation">
+                <ul class="menu">
+                    <li><a href="{{base_url}}/{{lang}}/pages">{{t:home}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/products">{{t:products}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/shops">{{t:shops}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/about">{{t:about}}</a></li>
+                    <li><a href="{{base_url}}/{{lang}}/pages/contact">{{t:contact}}</a></li>
+                </ul>
+            </nav>
+
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="lang-toggle">
+                    <img src="{{asset:images/flags/{{lang}}.png}}" alt="{{lang}}">
+                    <span>{{lang}}</span>
+                </button>
+                <ul class="lang-dropdown">
+                    <li><a href="{{base_url}}/en{{current_url}}">
+                        <img src="{{asset:images/flags/en.png}}" alt="English"> English
+                    </a></li>
+                    <li><a href="{{base_url}}/es{{current_url}}">
+                        <img src="{{asset:images/flags/es.png}}" alt="Español"> Español
+                    </a></li>
+                    <li><a href="{{base_url}}/fr{{current_url}}">
+                        <img src="{{asset:images/flags/fr.png}}" alt="Français"> Français
+                    </a></li>
+                    <li><a href="{{base_url}}/ar{{current_url}}">
+                        <img src="{{asset:images/flags/ar.png}}" alt="العربية"> العربية
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,271 @@
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs" aria-label="breadcrumb">
+    <div class="container">
+        <ol>
+            <li><a href="{{base_url}}/{{lang}}">{{t:home}}</a></li>
+            <li><a href="{{base_url}}/{{lang}}/shops">{{t:shops}}</a></li>
+            <li class="active">{{name}}</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Shop Detail -->
+<article class="shop-detail">
+    <div class="container">
+        <!-- Shop Header -->
+        <header class="shop-header">
+            <div class="shop-image">
+                <img src="{{featured_image}}" alt="{{name}}">
+            </div>
+            <div class="shop-info">
+                <h1>{{name}}</h1>
+                {{if:rating}}
+                <div class="shop-rating">
+                    <div class="stars" data-rating="{{rating}}">★★★★★</div>
+                    <span>({{rating}} {{t:stars}})</span>
+                </div>
+                {{endif}}
+                <p class="shop-description">{{short_description}}</p>
+
+                <!-- Shop Meta -->
+                <div class="shop-meta">
+                    <div class="meta-item">
+                        <i class="icon-location"></i>
+                        <span>{{address}}</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="icon-phone"></i>
+                        <span><a href="tel:{{phone}}">{{phone}}</a></span>
+                    </div>
+                    {{if:email}}
+                    <div class="meta-item">
+                        <i class="icon-email"></i>
+                        <span><a href="mailto:{{email}}">{{email}}</a></span>
+                    </div>
+                    {{endif}}
+                    {{if:website}}
+                    <div class="meta-item">
+                        <i class="icon-web"></i>
+                        <span><a href="{{website}}" target="_blank">{{t:visit_website}}</a></span>
+                    </div>
+                    {{endif}}
+                </div>
+
+                <!-- Opening Hours -->
+                {{if:opening_hours}}
+                <div class="opening-hours">
+                    <h3>{{t:opening_hours}}</h3>
+                    <ul>
+                        {{loop:opening_hours}}
+                        <li>
+                            <span class="day">{{day}}</span>
+                            <span class="hours">{{hours}}</span>
+                        </li>
+                        {{endloop}}
+                    </ul>
+                </div>
+                {{endif}}
+
+                <!-- Actions -->
+                <div class="shop-actions">
+                    <a href="tel:{{phone}}" class="btn btn-primary">
+                        <i class="icon-phone"></i>
+                        {{t:call_now}}
+                    </a>
+                    <a href="#map" class="btn btn-secondary">
+                        <i class="icon-map"></i>
+                        {{t:view_on_map}}
+                    </a>
+                    <button class="btn btn-outline favorite-btn">
+                        <i class="icon-heart"></i>
+                        {{t:save}}
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Shop Content -->
+        <div class="shop-content">
+            <!-- Main Content -->
+            <div class="shop-main">
+                {{if:gallery}}
+                <section class="shop-gallery">
+                    <h2>{{t:gallery}}</h2>
+                    <div class="gallery-grid">
+                        {{loop:gallery}}
+                        <div class="gallery-item">
+                            <img src="{{url}}" alt="{{name}} - {{index}}">
+                        </div>
+                        {{endloop}}
+                    </div>
+                </section>
+                {{endif}}
+
+                <section class="shop-description">
+                    <h2>{{t:about_this_shop}}</h2>
+                    {{description}}
+                </section>
+
+                {{if:services}}
+                <section class="shop-services">
+                    <h2>{{t:services}}</h2>
+                    <ul class="services-list">
+                        {{loop:services}}
+                        <li>
+                            <i class="icon-check"></i>
+                            <span>{{name}}</span>
+                        </li>
+                        {{endloop}}
+                    </ul>
+                </section>
+                {{endif}}
+
+                {{if:products}}
+                <section class="shop-products">
+                    <h2>{{t:products_from_this_shop}}</h2>
+                    <div class="products-grid">
+                        {{loop:products}}
+                        <div class="product-card">
+                            <div class="product-image">
+                                <a href="{{url}}">
+                                    <img src="{{image}}" alt="{{name}}">
+                                </a>
+                            </div>
+                            <div class="product-info">
+                                <h3><a href="{{url}}">{{name}}</a></h3>
+                                <div class="product-price">
+                                    <span>{{price}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {{endloop}}
+                    </div>
+                </section>
+                {{endif}}
+
+                {{if:reviews}}
+                <section class="shop-reviews">
+                    <h2>{{t:reviews}} ({{reviews_count}})</h2>
+                    <div class="reviews-list">
+                        {{loop:reviews}}
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>{{author}}</strong>
+                                    <span class="review-date">{{date}}</span>
+                                </div>
+                                <div class="review-rating" data-rating="{{rating}}">★★★★★</div>
+                            </div>
+                            <div class="review-content">
+                                <p>{{content}}</p>
+                            </div>
+                        </div>
+                        {{endloop}}
+                    </div>
+                </section>
+                {{endif}}
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="shop-sidebar">
+                <!-- Map -->
+                <div class="map-widget" id="map">
+                    <h3>{{t:location}}</h3>
+                    <div class="map-container" data-lat="{{latitude}}" data-lng="{{longitude}}">
+                        <!-- Map will be rendered here with JS -->
+                        <div id="shop-map" style="height: 300px; width: 100%;"></div>
+                    </div>
+                    <a href="https://www.google.com/maps?q={{latitude}},{{longitude}}" target="_blank" class="btn btn-small">
+                        {{t:open_in_google_maps}}
+                    </a>
+                </div>
+
+                <!-- Share -->
+                <div class="share-widget">
+                    <h3>{{t:share_this_shop}}</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn" data-platform="facebook"><i class="icon-facebook"></i></a>
+                        <a href="#" class="share-btn" data-platform="twitter"><i class="icon-twitter"></i></a>
+                        <a href="#" class="share-btn" data-platform="whatsapp"><i class="icon-whatsapp"></i></a>
+                        <a href="#" class="share-btn" data-platform="email"><i class="icon-email"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-widget">
+                    <h3>{{t:send_message}}</h3>
+                    <form action="{{base_url}}/{{lang}}/shops/contact" method="POST" class="contact-form">
+                        <input type="hidden" name="shop_id" value="{{id}}">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="{{t:your_name}}" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="{{t:your_email}}" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="{{t:your_message}}" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">{{t:send}}</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </div>
+</article>
+
+<!-- Nearby Shops -->
+{{if:nearby_shops}}
+<section class="nearby-shops">
+    <div class="container">
+        <h2 class="section-title">{{t:nearby_shops}}</h2>
+        <div class="shops-grid">
+            {{loop:nearby_shops}}
+            <div class="shop-card">
+                <div class="shop-image">
+                    <a href="{{url}}">
+                        <img src="{{image}}" alt="{{name}}">
+                    </a>
+                </div>
+                <div class="shop-info">
+                    <h3><a href="{{url}}">{{name}}</a></h3>
+                    <p class="shop-address">{{address}}</p>
+                    <p class="shop-distance">{{distance}} km {{t:away}}</p>
+                    <a href="{{url}}" class="btn btn-small">{{t:view_details}}</a>
+                </div>
+            </div>
+            {{endloop}}
+        </div>
+    </div>
+</section>
+{{endif}}
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{name}}",
+    "image": "{{featured_image}}",
+    "description": "{{short_description}}",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{address}}",
+        "addressLocality": "{{city}}",
+        "addressCountry": "{{country}}"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "{{latitude}}",
+        "longitude": "{{longitude}}"
+    },
+    "telephone": "{{phone}}",
+    {{if:rating}}
+    "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{rating}}",
+        "reviewCount": "{{reviews_count}}"
+    },
+    {{endif}}
+    "url": "{{current_url}}"
+}
+</script>
